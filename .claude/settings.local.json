@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls C:/Users/jsh86/.claude/settings*.json*)",
+      "Bash(\"C:/Program Files/nodejs/node.exe\" -e \"try { JSON.parse\\(require\\('fs'\\).readFileSync\\('C:/Users/jsh86/.claude/settings.json','utf8'\\)\\); console.log\\('✓ Valid JSON'\\); } catch\\(e\\) { console.log\\('✗ Invalid:', e.message\\); }\")"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -f progress.md && \"/c/Program Files/nodejs/node\" scripts/phase-gate.js || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/c/Program Files/nodejs/node\" scripts/audit-inject.js",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

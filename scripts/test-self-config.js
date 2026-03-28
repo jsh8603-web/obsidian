@@ -1,0 +1,11 @@
+const fs = require('fs');
+const os = require('os');
+const stdin = fs.readFileSync(0, 'utf8').trim();
+const data = stdin ? JSON.parse(stdin) : {};
+const filePath = (data.tool_input?.file_path || '').replace(/\\/g, '/');
+const home = os.homedir().replace(/\\/g, '/');
+console.log('filePath:', filePath);
+console.log('home:', home);
+console.log('startsWith .claude/:', filePath.startsWith(home + '/.claude/'));
+console.log('startsWith hooks/:', filePath.startsWith(home + '/.claude/hooks/'));
+console.log('is settings.json:', filePath === home + '/.claude/settings.json');

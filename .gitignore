@@ -1,0 +1,6 @@
+claude-config/
+claude-repo/
+100
+*.log
+*.jsonl
+.vscode/
